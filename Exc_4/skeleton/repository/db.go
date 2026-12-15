@@ -81,7 +81,21 @@ func prepopulate(dbConn *gorm.DB) error {
 	}
 	// create drink menu
 	// todo create drinks
+	drinks := []model.Drink{
+		{Name: "Coca Cola", Price: 1.50},
+		{Name: "Pepsi", Price: 1.40},
+		{Name: "Sprite", Price: 1.30},
+	}
+	if err := dbConn.Create(&drinks).Error; err != nil {
+		return err
+	}
 	// todo create orders
+	orders := []model.Order{
+		{DrinkID: drinks[0].ID, Amount: 2},
+		{DrinkID: drinks[1].ID, Amount: 1},
+		{DrinkID: drinks[2].ID, Amount: 5},
+	}
+	return dbConn.Create(&orders).Error
 	// GORM documentation can be found here: https://gorm.io/docs/index.html
 
 	return nil
